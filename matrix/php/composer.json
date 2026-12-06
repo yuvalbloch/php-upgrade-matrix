@@ -1,0 +1,8 @@
+{
+    "name": "php-upgrade-matrix/harness",
+    "description": "PHP helpers for the upgrade matrix harness",
+    "license": "MIT",
+    "require": {
+        "composer/semver": "^3.4"
+    }
+}

@@ -1,0 +1,78 @@
+name: calibrate
+
+# Gate 1: run all layers on the calibration cases (known answers) in both environments,
+# then grade the results. Manual trigger only.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - env: linux
+            os: ubuntu-24.04
+          - env: windows
+            os: windows-2025
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    env:
+      MATRIX_ENV: ${{ matrix.env }}
+      MATRIX_WORK: ${{ matrix.env == 'linux' && '/tmp/matrix' || 'C:\mx\work' }}
+      MATRIX_PHP_ROOT: 'C:\mx'
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Start PHP 8.5 and 8.6 (official Docker images)
+        if: matrix.env == 'linux'
+        run: bash env/linux-up.sh
+      - name: Unpack PHP 8.5 and 8.6 (official windows.php.net builds)
+        if: matrix.env == 'windows'
+        shell: pwsh
+        run: ./env/windows-setup.ps1
+      - name: Layer 0 (platform check)
+        run: python matrix/layer0.py --cases calibration/cases.json
+      - name: Layer 1 (package test suites)
+        run: python matrix/layer1.py --cases calibration/cases.json
+      - name: Layer 2 (framework boot)
+        run: python matrix/layer2.py --cases calibration/cases.json
+      - name: Collect raw results
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results
+          cp "$MATRIX_WORK"/layer*-"$MATRIX_ENV".json results/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-${{ matrix.env }}
+          path: results/
+
+  grade:
+    needs: run
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          path: results
+          merge-multiple: true
+      - name: Classify and grade
+        run: |
+          python matrix/classify.py results
+          python calibration/check.py results | tee -a "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calibration-report
+          path: results/

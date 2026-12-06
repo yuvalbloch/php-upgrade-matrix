@@ -1,0 +1,3 @@
+{
+  "brick/math": {"env": {"CALCULATOR": "Native"}, "note": "test suite refuses to start without a calculator choice"}
+}

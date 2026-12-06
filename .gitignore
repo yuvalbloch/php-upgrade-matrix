@@ -1,0 +1,10 @@
+# private notes (never public)
+CLAUDE.md
+PROGRESS.md
+private/
+*.md.private
+# local outputs
+results/
+__pycache__/
+matrix/php/vendor/
+matrix/php/composer.lock
