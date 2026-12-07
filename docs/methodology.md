@@ -28,7 +28,8 @@ For each package, the newest stable release of each major line released in the l
 - **Run:** the test suite runs on 8.5 and on 8.6. With PHPUnit 10+ each test result is logged live (`--log-events-text`), so a run that hits the time limit (15 min) still gives the tests it finished, and names the test that hung. Older PHPUnit: JUnit output.
 - **Noise rule:** a test is a regression only if it **passes on 8.5 and fails or errors on 8.6**. Failures on both versions (missing services, flaky tests, OS differences) drop out.
 - **Warnings:** PHPUnit's warning, deprecation and notice counts are recorded. An increase on 8.6 with no regressions gives `new-warnings`.
-- **Per-package settings** (environment variables, test runner) live in `matrix/overrides.json`, each with a reason.
+- **Per-package settings** (environment variables, test runner, a test excluded in one environment because it hangs there on both versions) live in `matrix/overrides.json`, each with a reason.
+- **Timeouts:** if a run stops early and none of the finished tests regressed, the result is `not-run:timeout-partial`, not `clean`.
 
 ## Layer 2: framework boot
 

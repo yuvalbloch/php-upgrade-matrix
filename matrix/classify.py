@@ -72,6 +72,8 @@ def layer1(raw):
         if reg:
             out.append({**base, "status": "break", "evidence": {"regressions": reg[:50], "n": len(reg),
                                                                   **({"partial_hung": partial} if partial else {})}})
+        elif partial:  # stopped early with no regression among finished tests: we don't know enough to say clean
+            out.append({**base, "status": "not-run:timeout-partial", "evidence": {"partial_hung": partial}})
         elif more:
             out.append({**base, "status": "new-warnings", "evidence": more})
         else:

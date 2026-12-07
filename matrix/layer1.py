@@ -72,7 +72,7 @@ def one(package, version):
     for v in VERSIONS:
         jp, ep = d / f"junit{v}.xml", d / f"events{v}.txt"
         args = [runner, "-c", config, "--log-junit", str(jp), *(["--log-events-text", str(ep)] if live else []),
-                *ov.get("args", [])]
+                *ov.get("args", []), *ov.get(ENV, {}).get("args", [])]
         r = run(php_argv(v, d, args, env), d, TEST_TIMEOUT, env)
         tests, hung = events(ep) if live else (None, None)
         source = "events" if tests is not None else "junit"

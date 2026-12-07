@@ -1,3 +1,11 @@
 {
-  "brick/math": {"env": {"CALCULATOR": "Native"}, "note": "test suite refuses to start without a calculator choice"}
+  "brick/math": {"env": {"CALCULATOR": "Native"}, "note": "test suite refuses to start without a calculator choice"},
+  "meilisearch/meilisearch-php": {
+    "windows": {"args": ["--exclude-filter", "ApiExceptionTest::testException"]},
+    "note": "on GitHub's windows-2025 runner this test hangs on BOTH 8.5 and 8.6 (calibration run 47761493188), so the whole suite timed out; environment problem, not a PHP 8.6 result"
+  },
+  "monolog/monolog": {
+    "windows": {"args": ["--exclude-filter", "ProcessHandlerTest::testWriteOpensProcessAndWritesToStdInOfProcess"]},
+    "note": "on GitHub's windows-2025 runner this test hangs on BOTH 8.5 and 8.6 (calibration run 47761493188); environment problem, not a PHP 8.6 result"
+  }
 }
