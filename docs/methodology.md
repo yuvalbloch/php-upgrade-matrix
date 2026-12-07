@@ -8,6 +8,8 @@
 | Linux | `php:8.5.13-cli-trixie` | `php:8.6.0-cli-trixie` (official Docker images, same Debian base, extensions added with docker-php-extension-installer 2.13.4) |
 | Windows | official NTS x64 build from windows.php.net | same, checked against the published SHA-256. The 8.6 build bundles OpenSSL 4.0 and libxml 2.15 (8.5: OpenSSL 3.5, libxml 2.11) |
 
+Both environments use the production `php.ini` (errors are logged, not printed into pages). Before any measurement, a preflight check stops the run if the two builds don't load exactly the same extensions.
+
 ## Composer settings
 
 Composer 2.9+ refuses package versions with security advisories by default (every Laravel 11 release has some) and can hold back very new releases. The harness measures what people have installed, so both are switched off **in the harness's own Composer home only**. This is not advice to do the same.
@@ -23,7 +25,7 @@ For each package, the newest stable release of each major line released in the l
 
 - **Source:** the git commit Packagist lists for the release, not the dist archive, which often leaves tests out.
 - **Install:** dependencies are installed once with the baseline PHP (`composer install`, platform requirements ignored so 8.6 runs aren't blocked by declarations; layer 0 covers those).
-- **Run:** the test suite runs on 8.5 and on 8.6 with JUnit output.
+- **Run:** the test suite runs on 8.5 and on 8.6. With PHPUnit 10+ each test result is logged live (`--log-events-text`), so a run that hits the time limit (15 min) still gives the tests it finished, and names the test that hung. Older PHPUnit: JUnit output.
 - **Noise rule:** a test is a regression only if it **passes on 8.5 and fails or errors on 8.6**. Failures on both versions (missing services, flaky tests, OS differences) drop out.
 - **Warnings:** PHPUnit's warning, deprecation and notice counts are recorded. An increase on 8.6 with no regressions gives `new-warnings`.
 - **Per-package settings** (environment variables, test runner) live in `matrix/overrides.json`, each with a reason.
@@ -56,4 +58,6 @@ The label never changes the raw result; it's stored next to it with a reason.
 
 ## Corrections
 
-None yet. Any result found to be a harness error will be listed here with the date.
+- 2026-12-07 (calibration, before any publication): the first Linux run had no `mbstring` in the 8.6 image, so every 8.6 test run crashed, and the classifier counted the crash as `break`. Fixed: `mbstring` installed, preflight check added, and a run that can't start because of a missing extension or a timeout is now `not-run`, never a result. In the same run my own HTTP client printed a PHP deprecation that hid the status line on Linux; it now runs silenced.
+
+Later corrections will be listed here with the date. 

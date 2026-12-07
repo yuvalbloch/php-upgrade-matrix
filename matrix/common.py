@@ -108,6 +108,35 @@ def junit(path):
     return res
 
 
+EVENT = re.compile(r"^Test (Prepared|Passed|Failed|Errored|Skipped|Marked Incomplete|Finished) \((.+)\)\s*$")
+
+
+def events(path):
+    """Per-test results from PHPUnit 10+'s --log-events-text, written live, so a run that times out
+    still gives the tests it finished. Returns (tests, hung) where hung is the test that started
+    but never finished (or None); tests is None when there is no readable log."""
+    path = Path(path)
+    if not path.exists() or path.stat().st_size == 0:
+        return None, None
+    res, open_ = {}, None
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        m = EVENT.match(line.strip())
+        if not m:
+            continue
+        kind, tid = m.groups()
+        if kind == "Prepared":
+            open_ = tid
+        elif kind == "Finished":
+            open_ = None
+        elif kind == "Passed":
+            res.setdefault(tid, "pass")
+        elif kind in ("Failed", "Errored"):
+            res[tid] = "fail"
+        else:
+            res[tid] = "skip"
+    return (res or None), open_
+
+
 def summary_counts(out):
     """Counts from PHPUnit's summary line: Warnings, Deprecations, Notices (not PHPUnit's own)."""
     c = {}

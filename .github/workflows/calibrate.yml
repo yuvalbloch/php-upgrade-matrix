@@ -37,6 +37,8 @@ jobs:
         if: matrix.env == 'windows'
         shell: pwsh
         run: ./env/windows-setup.ps1
+      - name: Preflight (both builds load the same extensions)
+        run: python matrix/preflight.py
       - name: Layer 0 (platform check)
         run: python matrix/layer0.py --cases calibration/cases.json
       - name: Layer 1 (package test suites)

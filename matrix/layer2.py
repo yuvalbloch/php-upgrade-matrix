@@ -42,7 +42,8 @@ FRAMEWORKS = {
 }
 CLIENT = ("$u='http://127.0.0.1:%d/';$c=stream_context_create(['http'=>['ignore_errors'=>true,'timeout'=>90]]);"
           "for($i=0;$i<60;$i++){$b=@file_get_contents($u,false,$c);if($b!==false)break;usleep(500000);}"
-          "echo isset($http_response_header[0])?$http_response_header[0]:'NO RESPONSE',\"\\n\",substr((string)$b,0,4000);")
+          "$h=function_exists('http_get_last_response_headers')?http_get_last_response_headers():($http_response_header??null);"
+          "echo isset($h[0])?$h[0]:'NO RESPONSE',\"\\n\",substr((string)$b,0,4000);")
 
 
 def set_env_file(path, values):
@@ -67,7 +68,8 @@ def serve_and_request(ver, app, fw, port):
         proc = subprocess.Popen(php_argv(ver, pub, args), cwd=str(pub), stdout=subprocess.DEVNULL,
                                 stderr=subprocess.DEVNULL)
     try:
-        r = run(php_argv(ver, app, ["-r", CLIENT % port]), app, 180)
+        # the client is harness code, not under test: silence its own notices
+        r = run(php_argv(ver, app, ["-d", "display_errors=0", "-d", "error_reporting=0", "-r", CLIENT % port]), app, 180)
     finally:
         if proc:
             proc.kill()

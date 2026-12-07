@@ -11,12 +11,16 @@ Statuses (most serious first):
 
     python matrix/classify.py results/   # reads layer*-<env>.json, writes classified-<env>.json
 """
+import re
 import sys
 from pathlib import Path
 
 from common import OLD, NEW, load_json, save_json
 
 ORDER = ["break", "declared-blocker", "new-warnings", "clean"]
+# A run that couldn't start because the environment lacks something is a harness problem, never a result.
+ENV_PROBLEM = re.compile(r"extension is not available|requires the .* extension|Class \"PHPUnit|"
+                         r"Could not open input file|is not recognized as an internal", re.I)
 
 
 def ok_http(s):
@@ -56,16 +60,23 @@ def layer1(raw):
         if ta is None:
             out.append({**base, "status": "not-run:no-baseline-results"}); continue
         if tb is None:
+            if ENV_PROBLEM.search(r[NEW]["tail"]) or r[NEW]["rc"] == "timeout":
+                out.append({**base, "status": "not-run:target-env-or-timeout", "evidence": r[NEW]["tail"][-400:]}); continue
             out.append({**base, "status": "break", "evidence": {"crash": True, "tail86": r[NEW]["tail"][-800:]}}); continue
         reg = sorted(t for t, s in ta.items() if s == "pass" and tb.get(t) == "fail")
         ca, cb = r[OLD]["counts"], r[NEW]["counts"]
         more = {k: [ca[k], cb[k]] for k in ca if cb[k] > ca[k]}
+        partial = {v: r[v].get("hung") for v in (OLD, NEW) if r[v]["rc"] == "timeout"}
+        if partial:  # timed out: compare finished tests only; warning counts are unknown
+            more = {}
         if reg:
-            out.append({**base, "status": "break", "evidence": {"regressions": reg[:50], "n": len(reg)}})
+            out.append({**base, "status": "break", "evidence": {"regressions": reg[:50], "n": len(reg),
+                                                                  **({"partial_hung": partial} if partial else {})}})
         elif more:
             out.append({**base, "status": "new-warnings", "evidence": more})
         else:
-            out.append({**base, "status": "clean", "evidence": {"passing": sum(s == "pass" for s in ta.values())}})
+            out.append({**base, "status": "clean", "evidence": {"passing": sum(s == "pass" for s in ta.values()),
+                                                                 **({"partial_hung": partial} if partial else {})}})
     return out
 
 

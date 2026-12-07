@@ -8,13 +8,14 @@ Also records PHPUnit's warning/deprecation/notice counts per version.
     python matrix/layer1.py --list targets.json      # [{"package":..,"version":..}, ...]
 """
 import argparse
+import re
 import os
 import shutil
 import stat
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-from common import (WORK, ENV, OLD, VERSIONS, composer_argv, php_argv, run, junit, summary_counts,
+from common import (WORK, ENV, OLD, VERSIONS, composer_argv, php_argv, run, junit, events, summary_counts,
                     save_json, load_json, log, ROOT, php_version, prepare_composer)
 from layer0 import releases, exact
 
@@ -63,13 +64,23 @@ def one(package, version):
     if not runner:
         row["status_raw"] = "no-test-runner"; return row
     row["runner"] = runner
+    # PHPUnit 10+ can write a live per-test log; then a timed-out run still gives partial results
+    vr = run(php_argv(OLD, d, [runner, "--version"], env), d, 300, env)
+    m = re.search(r"PHPUnit (\d+)\.", vr["out"])
+    live = bool(m and int(m.group(1)) >= 10) and "simple-phpunit" not in runner
+    row["phpunit"] = m.group(0).strip() if m else None
     for v in VERSIONS:
-        jp = d / f"junit{v}.xml"
-        args = [runner, "-c", config, "--log-junit", str(jp), *ov.get("args", [])]
+        jp, ep = d / f"junit{v}.xml", d / f"events{v}.txt"
+        args = [runner, "-c", config, "--log-junit", str(jp), *(["--log-events-text", str(ep)] if live else []),
+                *ov.get("args", [])]
         r = run(php_argv(v, d, args, env), d, TEST_TIMEOUT, env)
-        tests = junit(jp)
+        tests, hung = events(ep) if live else (None, None)
+        source = "events" if tests is not None else "junit"
+        if tests is None:
+            tests = junit(jp)
         row[v] = {"rc": r["rc"], "secs": r["secs"], "tail": r["out"][-3000:], "counts": summary_counts(r["out"]),
-                  "tests": tests, "cmd": " ".join(["php", *args])}
+                  "tests": tests, "source": source, "hung": hung if r["rc"] == "timeout" else None,
+                  "cmd": " ".join(["php", *args])}
     row["status_raw"] = "ran"
     return row
 
