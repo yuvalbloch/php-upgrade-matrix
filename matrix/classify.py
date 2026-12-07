@@ -19,7 +19,7 @@ from common import OLD, NEW, load_json, save_json
 
 ORDER = ["break", "declared-blocker", "new-warnings", "clean"]
 # A run that couldn't start because the environment lacks something is a harness problem, never a result.
-ENV_PROBLEM = re.compile(r"extension is not available|requires the .* extension|Class \"PHPUnit|"
+ENV_PROBLEM = re.compile(r"extension is not available|Unknown option|requires the .* extension|Class \"PHPUnit|"
                          r"Could not open input file|is not recognized as an internal", re.I)
 
 
