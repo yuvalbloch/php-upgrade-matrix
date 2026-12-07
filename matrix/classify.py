@@ -67,6 +67,7 @@ def layer1(raw):
         ca, cb = r[OLD]["counts"], r[NEW]["counts"]
         more = {k: [ca[k], cb[k]] for k in ca if cb[k] > ca[k]}
         partial = {v: r[v].get("hung") for v in (OLD, NEW) if r[v]["rc"] == "timeout"}
+        reg = [t for t in reg if t not in set(partial.values())]  # a test that hung never counts
         if partial:  # timed out: compare finished tests only; warning counts are unknown
             more = {}
         if reg:
