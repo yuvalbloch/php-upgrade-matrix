@@ -23,6 +23,11 @@ ENV_PROBLEM = re.compile(r"extension is not available|Unknown option|requires th
                          r"Could not open input file|is not recognized as an internal", re.I)
 
 
+def norm(msg):
+    """Compare log messages without numbers (ports, line numbers, ids differ between runs)."""
+    return re.sub(r"\d+", "N", msg)
+
+
 def ok_http(s):
     """A real response that is not a server error (an empty skeleton may answer 404 by design)."""
     parts = s.split()
@@ -94,7 +99,8 @@ def layer2(raw):
         if not ok_http(a["http_status"]) or a["cli_rc"] != 0:
             out.append({**base, "status": "not-run:baseline-broken", "evidence": {"85": a["http_status"]}}); continue
         flags, ev = [], {"http": [a["http_status"], b["http_status"]], "locked": r.get("locked")}
-        new_errors = [e for e in b["log_errors"] if e not in a["log_errors"]]
+        seen85 = {norm(e) for e in a["log_errors"]}
+        new_errors = [e for e in b["log_errors"] if norm(e) not in seen85]
         if not ok_http(b["http_status"]) or b["cli_rc"] != 0 or new_errors:
             flags.append("break"); ev["new_log_errors"] = new_errors[:10]; ev["cli_rc"] = [a["cli_rc"], b["cli_rc"]]
         if r["platform_check_86"]["failed"]:

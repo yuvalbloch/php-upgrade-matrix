@@ -61,4 +61,6 @@ The label never changes the raw result; it's stored next to it with a reason.
 
 - 2026-12-07 (calibration, before any publication): the first Linux run had no `mbstring` in the 8.6 image, so every 8.6 test run crashed, and the classifier counted the crash as `break`. Fixed: `mbstring` installed, preflight check added, and a run that can't start because of a missing extension or a timeout is now `not-run`, never a result. In the same run my own HTTP client printed a PHP deprecation that hid the status line on Linux; it now runs silenced.
 
+- 2026-12-08 (pilot, before any publication): layer 2 compared framework log errors letter for letter, so the same Symfony "no route" error counted as new on 8.6 only because the port number inside the message differed. Fixed: log messages are compared with all numbers ignored. Re-classified from the same raw rows; 2 false `break` results (Symfony 6.4 and 7.4 with monolog-bundle) became `clean`.
+
 Later corrections will be listed here with the date. 
