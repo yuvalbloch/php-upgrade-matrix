@@ -1,1 +1,317 @@
-[]
+[
+ {
+  "package": "guzzlehttp/psr7",
+  "version": "3.6.1",
+  "newest": true,
+  "group": "A",
+  "rank": 4
+ },
+ {
+  "package": "guzzlehttp/psr7",
+  "version": "2.13.7",
+  "newest": false,
+  "group": "A",
+  "rank": 4
+ },
+ {
+  "package": "guzzlehttp/guzzle",
+  "version": "8.6.4",
+  "newest": true,
+  "group": "A",
+  "rank": 11
+ },
+ {
+  "package": "guzzlehttp/guzzle",
+  "version": "7.17.4",
+  "newest": false,
+  "group": "A",
+  "rank": 11
+ },
+ {
+  "package": "nikic/php-parser",
+  "version": "v5.10.0",
+  "newest": true,
+  "group": "A",
+  "rank": 12
+ },
+ {
+  "package": "nikic/php-parser",
+  "version": "v4.19.5",
+  "newest": false,
+  "group": "A",
+  "rank": 12
+ },
+ {
+  "package": "guzzlehttp/promises",
+  "version": "3.2.0",
+  "newest": true,
+  "group": "A",
+  "rank": 15
+ },
+ {
+  "package": "guzzlehttp/promises",
+  "version": "2.6.2",
+  "newest": false,
+  "group": "A",
+  "rank": 15
+ },
+ {
+  "package": "doctrine/lexer",
+  "version": "3.0.3",
+  "newest": true,
+  "group": "A",
+  "rank": 28
+ },
+ {
+  "package": "doctrine/lexer",
+  "version": "2.1.1",
+  "newest": false,
+  "group": "A",
+  "rank": 28
+ },
+ {
+  "package": "egulias/email-validator",
+  "version": "4.0.5",
+  "newest": true,
+  "group": "A",
+  "rank": 36
+ },
+ {
+  "package": "doctrine/inflector",
+  "version": "2.1.1",
+  "newest": true,
+  "group": "A",
+  "rank": 37
+ },
+ {
+  "package": "myclabs/deep-copy",
+  "version": "1.14.0",
+  "newest": true,
+  "group": "A",
+  "rank": 39
+ },
+ {
+  "package": "ramsey/uuid",
+  "version": "4.10.0",
+  "newest": true,
+  "group": "A",
+  "rank": 41
+ },
+ {
+  "package": "brick/math",
+  "version": "1.0.0",
+  "newest": true,
+  "group": "A",
+  "rank": 42
+ },
+ {
+  "package": "brick/math",
+  "version": "0.20.0",
+  "newest": false,
+  "group": "A",
+  "rank": 42
+ },
+ {
+  "package": "doctrine/deprecations",
+  "version": "1.2.0",
+  "newest": true,
+  "group": "B",
+  "rank": 85
+ },
+ {
+  "package": "phpdocumentor/reflection-common",
+  "version": "2.2.1",
+  "newest": true,
+  "group": "B",
+  "rank": 111
+ },
+ {
+  "package": "phpdocumentor/type-resolver",
+  "version": "2.1.0",
+  "newest": true,
+  "group": "B",
+  "rank": 112
+ },
+ {
+  "package": "phpdocumentor/type-resolver",
+  "version": "1.12.0",
+  "newest": false,
+  "group": "B",
+  "rank": 112
+ },
+ {
+  "package": "phpdocumentor/reflection-docblock",
+  "version": "6.0.3",
+  "newest": true,
+  "group": "B",
+  "rank": 116
+ },
+ {
+  "package": "phpdocumentor/reflection-docblock",
+  "version": "5.6.7",
+  "newest": false,
+  "group": "B",
+  "rank": 116
+ },
+ {
+  "package": "doctrine/event-manager",
+  "version": "2.1.1",
+  "newest": true,
+  "group": "B",
+  "rank": 181
+ },
+ {
+  "package": "google/auth",
+  "version": "v1.55.5",
+  "newest": true,
+  "group": "B",
+  "rank": 189
+ },
+ {
+  "package": "google/protobuf",
+  "version": "v5.36.2",
+  "newest": true,
+  "group": "B",
+  "rank": 203
+ },
+ {
+  "package": "google/protobuf",
+  "version": "v4.33.6",
+  "newest": false,
+  "group": "B",
+  "rank": 203
+ },
+ {
+  "package": "doctrine/collections",
+  "version": "3.1.1",
+  "newest": true,
+  "group": "B",
+  "rank": 216
+ },
+ {
+  "package": "doctrine/collections",
+  "version": "2.6.0",
+  "newest": false,
+  "group": "B",
+  "rank": 216
+ },
+ {
+  "package": "wp-cli/extension-command",
+  "version": "v3.1.0",
+  "newest": true,
+  "group": "C",
+  "rank": 1449
+ },
+ {
+  "package": "wp-cli/extension-command",
+  "version": "v2.3.6",
+  "newest": false,
+  "group": "C",
+  "rank": 1449
+ },
+ {
+  "package": "html2text/html2text",
+  "version": "4.3.2",
+  "newest": true,
+  "group": "C",
+  "rank": 694
+ },
+ {
+  "package": "laminas/laminas-cache",
+  "version": "4.4.0",
+  "newest": true,
+  "group": "C",
+  "rank": 1797
+ },
+ {
+  "package": "laminas/laminas-cache",
+  "version": "3.14.1",
+  "newest": false,
+  "group": "C",
+  "rank": 1797
+ },
+ {
+  "package": "maxmind-db/reader",
+  "version": "v1.15.0",
+  "newest": true,
+  "group": "C",
+  "rank": 381
+ },
+ {
+  "package": "presta/sitemap-bundle",
+  "version": "v4.3.1",
+  "newest": true,
+  "group": "C",
+  "rank": 1503
+ },
+ {
+  "package": "hotmeteor/spectator",
+  "version": "v3.0.4",
+  "newest": true,
+  "group": "C",
+  "rank": 1801
+ },
+ {
+  "package": "hotmeteor/spectator",
+  "version": "v2.3.0",
+  "newest": false,
+  "group": "C",
+  "rank": 1801
+ },
+ {
+  "package": "typo3/cms-backend",
+  "version": "v14.3.12",
+  "newest": true,
+  "group": "C",
+  "rank": 1130
+ },
+ {
+  "package": "typo3/cms-backend",
+  "version": "v13.4.40",
+  "newest": false,
+  "group": "C",
+  "rank": 1130
+ },
+ {
+  "package": "phpmyadmin/sql-parser",
+  "version": "6.0.2",
+  "newest": true,
+  "group": "C",
+  "rank": 1026
+ },
+ {
+  "package": "phpmyadmin/sql-parser",
+  "version": "5.11.3",
+  "newest": false,
+  "group": "C",
+  "rank": 1026
+ },
+ {
+  "package": "ergebnis/json",
+  "version": "1.9.0",
+  "newest": true,
+  "group": "C",
+  "rank": 580
+ },
+ {
+  "package": "ralouphie/getallheaders",
+  "version": "3.0.3",
+  "newest": true,
+  "group": "B",
+  "rank": 69
+ },
+ {
+  "package": "defuse/php-encryption",
+  "version": "v2.4.0",
+  "newest": true,
+  "group": "B",
+  "rank": 218
+ },
+ {
+  "package": "matomo/doctrine-cache-fork",
+  "version": "1.10.4",
+  "newest": true,
+  "group": "C",
+  "rank": 1675
+ }
+]
