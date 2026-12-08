@@ -1,0 +1,124 @@
+name: pilot
+
+# Pilot runs. Each layer can be switched on separately; layers 1 and 2 are split across
+# parallel jobs. Results: one "pilot-results" artifact with raw rows, classified rows and summary.
+on:
+  workflow_dispatch:
+    inputs:
+      layer0_top:
+        description: "Layer 0: number of most popular packages (0 = skip)"
+        default: "2000"
+      layer1:
+        description: "Run layer 1 (pilot/targets.json)"
+        type: boolean
+        default: false
+      layer2:
+        description: "Run layer 2 (pilot/frameworks.json)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  layer0:
+    if: inputs.layer0_top != '0'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {env: linux, os: ubuntu-24.04, work: /tmp/matrix}
+          - {env: windows, os: windows-2025, work: 'C:\mx\work'}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env: {MATRIX_ENV: "${{ matrix.env }}", MATRIX_WORK: "${{ matrix.work }}", MATRIX_PHP_ROOT: 'C:\mx'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - if: matrix.env == 'linux'
+        run: bash env/linux-up.sh
+      - if: matrix.env == 'windows'
+        shell: pwsh
+        run: ./env/windows-setup.ps1
+      - run: python matrix/preflight.py
+      - run: python matrix/layer0.py --top ${{ inputs.layer0_top }} --out results/layer0-${{ matrix.env }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "l0-${{ matrix.env }}", path: results/}
+
+  layer1:
+    if: inputs.layer1
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [linux, windows]
+        shard: [1, 2, 3, 4, 5, 6]
+    runs-on: ${{ matrix.env == 'linux' && 'ubuntu-24.04' || 'windows-2025' }}
+    timeout-minutes: 180
+    env:
+      MATRIX_ENV: ${{ matrix.env }}
+      MATRIX_WORK: ${{ matrix.env == 'linux' && '/tmp/matrix' || 'C:\mx\work' }}
+      MATRIX_PHP_ROOT: 'C:\mx'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - if: matrix.env == 'linux'
+        run: bash env/linux-up.sh
+      - if: matrix.env == 'windows'
+        shell: pwsh
+        run: ./env/windows-setup.ps1
+      - run: python matrix/preflight.py
+      - run: python matrix/layer1.py --list pilot/targets.json --shard ${{ matrix.shard }}/6 --workers 2 --out results/layer1-${{ matrix.env }}-s${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "l1-${{ matrix.env }}-${{ matrix.shard }}", path: results/}
+
+  layer2:
+    if: inputs.layer2
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [linux, windows]
+        group: [laravel11, laravel12, laravel13, symfony64, symfony74, slim4]
+    runs-on: ${{ matrix.env == 'linux' && 'ubuntu-24.04' || 'windows-2025' }}
+    timeout-minutes: 180
+    env:
+      MATRIX_ENV: ${{ matrix.env }}
+      MATRIX_WORK: ${{ matrix.env == 'linux' && '/tmp/matrix' || 'C:\mx\work' }}
+      MATRIX_PHP_ROOT: 'C:\mx'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - if: matrix.env == 'linux'
+        run: bash env/linux-up.sh
+      - if: matrix.env == 'windows'
+        shell: pwsh
+        run: ./env/windows-setup.ps1
+      - run: python matrix/preflight.py
+      - run: python matrix/layer2.py --cases pilot/frameworks.json --group ${{ matrix.group }} --out results/layer2-${{ matrix.env }}-${{ matrix.group }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "l2-${{ matrix.env }}-${{ matrix.group }}", path: results/}
+
+  summarize:
+    needs: [layer0, layer1, layer2]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {path: results, merge-multiple: true}
+      - run: |
+          python matrix/merge.py results
+          python matrix/classify.py results
+          python pilot/summary.py results | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: {name: pilot-results, path: results/}

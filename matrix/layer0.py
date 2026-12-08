@@ -104,8 +104,9 @@ def main():
     log(f"layer0: {len(targets)} packages")
     with ThreadPoolExecutor(8) as ex:
         rels = dict(zip([t[0] for t in targets], ex.map(releases, [t[0] for t in targets])))
-    items = []
-    for name, ver in targets:
+    items, rank = [], {}
+    for i, (name, ver) in enumerate(targets):
+        rank.setdefault(name, i + 1)
         if ver:
             it = exact(name, rels[name], ver)
             items += [{k: it[k] for k in ("name", "version", "time", "require", "newest")}] if it else []
@@ -125,7 +126,9 @@ def main():
     if r["rc"] != 0:
         raise SystemExit("could not install layer0 helper:\n" + r["out"])
 
-    raw = {"env": ENV, "date": dt.date.today().isoformat(), "items": len(items), "runs": {}}
+    raw = {"env": ENV, "date": dt.date.today().isoformat(), "items": len(items), "runs": {},
+           "meta": {f"{it['name']}@{it['version']}": {"rank": rank.get(it["name"]), "newest": it["newest"],
+                                                     "time": it.get("time")} for it in items}}
     for v in VERSIONS:
         outp = WORK / f"layer0-raw-{v}.json"
         r = run(php_argv(v, hwork, ["layer0.php", str(inp), str(outp)]), hwork, 600)

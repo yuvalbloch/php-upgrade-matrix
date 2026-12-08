@@ -1,0 +1,426 @@
+[
+ {
+  "id": "laravel11",
+  "group": "laravel11",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "11",
+  "constraint": "^11.0"
+ },
+ {
+  "id": "laravel11+laravel-permission",
+  "group": "laravel11",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "11",
+  "constraint": "^11.0",
+  "addons": [
+   "spatie/laravel-permission"
+  ]
+ },
+ {
+  "id": "laravel11+livewire",
+  "group": "laravel11",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "11",
+  "constraint": "^11.0",
+  "addons": [
+   "livewire/livewire"
+  ]
+ },
+ {
+  "id": "laravel11+sanctum",
+  "group": "laravel11",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "11",
+  "constraint": "^11.0",
+  "addons": [
+   "laravel/sanctum"
+  ]
+ },
+ {
+  "id": "laravel11+laravel-backup",
+  "group": "laravel11",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "11",
+  "constraint": "^11.0",
+  "addons": [
+   "spatie/laravel-backup"
+  ]
+ },
+ {
+  "id": "laravel11+laravel-debugbar",
+  "group": "laravel11",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "11",
+  "constraint": "^11.0",
+  "addons": [
+   "barryvdh/laravel-debugbar"
+  ]
+ },
+ {
+  "id": "laravel12",
+  "group": "laravel12",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "12",
+  "constraint": "^12.0"
+ },
+ {
+  "id": "laravel12+laravel-permission",
+  "group": "laravel12",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "12",
+  "constraint": "^12.0",
+  "addons": [
+   "spatie/laravel-permission"
+  ]
+ },
+ {
+  "id": "laravel12+livewire",
+  "group": "laravel12",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "12",
+  "constraint": "^12.0",
+  "addons": [
+   "livewire/livewire"
+  ]
+ },
+ {
+  "id": "laravel12+sanctum",
+  "group": "laravel12",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "12",
+  "constraint": "^12.0",
+  "addons": [
+   "laravel/sanctum"
+  ]
+ },
+ {
+  "id": "laravel12+laravel-backup",
+  "group": "laravel12",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "12",
+  "constraint": "^12.0",
+  "addons": [
+   "spatie/laravel-backup"
+  ]
+ },
+ {
+  "id": "laravel12+laravel-debugbar",
+  "group": "laravel12",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "12",
+  "constraint": "^12.0",
+  "addons": [
+   "barryvdh/laravel-debugbar"
+  ]
+ },
+ {
+  "id": "laravel13",
+  "group": "laravel13",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "13",
+  "constraint": "^13.0"
+ },
+ {
+  "id": "laravel13+laravel-permission",
+  "group": "laravel13",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "13",
+  "constraint": "^13.0",
+  "addons": [
+   "spatie/laravel-permission"
+  ]
+ },
+ {
+  "id": "laravel13+livewire",
+  "group": "laravel13",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "13",
+  "constraint": "^13.0",
+  "addons": [
+   "livewire/livewire"
+  ]
+ },
+ {
+  "id": "laravel13+sanctum",
+  "group": "laravel13",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "13",
+  "constraint": "^13.0",
+  "addons": [
+   "laravel/sanctum"
+  ]
+ },
+ {
+  "id": "laravel13+laravel-backup",
+  "group": "laravel13",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "13",
+  "constraint": "^13.0",
+  "addons": [
+   "spatie/laravel-backup"
+  ]
+ },
+ {
+  "id": "laravel13+laravel-debugbar",
+  "group": "laravel13",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "laravel",
+  "line": "13",
+  "constraint": "^13.0",
+  "addons": [
+   "barryvdh/laravel-debugbar"
+  ]
+ },
+ {
+  "id": "symfony64",
+  "group": "symfony64",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "symfony",
+  "line": "6.4",
+  "constraint": "6.4.*"
+ },
+ {
+  "id": "symfony64+twig-bundle",
+  "group": "symfony64",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "symfony",
+  "line": "6.4",
+  "constraint": "6.4.*",
+  "addons": [
+   "symfony/twig-bundle"
+  ]
+ },
+ {
+  "id": "symfony64+monolog-bundle",
+  "group": "symfony64",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "symfony",
+  "line": "6.4",
+  "constraint": "6.4.*",
+  "addons": [
+   "symfony/monolog-bundle"
+  ]
+ },
+ {
+  "id": "symfony64+security-bundle",
+  "group": "symfony64",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "symfony",
+  "line": "6.4",
+  "constraint": "6.4.*",
+  "addons": [
+   "symfony/security-bundle"
+  ]
+ },
+ {
+  "id": "symfony64+cors-bundle",
+  "group": "symfony64",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "symfony",
+  "line": "6.4",
+  "constraint": "6.4.*",
+  "addons": [
+   "nelmio/cors-bundle"
+  ]
+ },
+ {
+  "id": "symfony64+validator",
+  "group": "symfony64",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "symfony",
+  "line": "6.4",
+  "constraint": "6.4.*",
+  "addons": [
+   "symfony/validator"
+  ]
+ },
+ {
+  "id": "symfony74",
+  "group": "symfony74",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "symfony",
+  "line": "7.4",
+  "constraint": "7.4.*"
+ },
+ {
+  "id": "symfony74+twig-bundle",
+  "group": "symfony74",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "symfony",
+  "line": "7.4",
+  "constraint": "7.4.*",
+  "addons": [
+   "symfony/twig-bundle"
+  ]
+ },
+ {
+  "id": "symfony74+monolog-bundle",
+  "group": "symfony74",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "symfony",
+  "line": "7.4",
+  "constraint": "7.4.*",
+  "addons": [
+   "symfony/monolog-bundle"
+  ]
+ },
+ {
+  "id": "symfony74+security-bundle",
+  "group": "symfony74",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "symfony",
+  "line": "7.4",
+  "constraint": "7.4.*",
+  "addons": [
+   "symfony/security-bundle"
+  ]
+ },
+ {
+  "id": "symfony74+cors-bundle",
+  "group": "symfony74",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "symfony",
+  "line": "7.4",
+  "constraint": "7.4.*",
+  "addons": [
+   "nelmio/cors-bundle"
+  ]
+ },
+ {
+  "id": "symfony74+validator",
+  "group": "symfony74",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "symfony",
+  "line": "7.4",
+  "constraint": "7.4.*",
+  "addons": [
+   "symfony/validator"
+  ]
+ },
+ {
+  "id": "slim4",
+  "group": "slim4",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "slim",
+  "line": "4",
+  "constraint": "^4.0"
+ },
+ {
+  "id": "slim4+twig-view",
+  "group": "slim4",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "slim",
+  "line": "4",
+  "constraint": "^4.0",
+  "addons": [
+   "slim/twig-view"
+  ]
+ },
+ {
+  "id": "slim4+psr7",
+  "group": "slim4",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "slim",
+  "line": "4",
+  "constraint": "^4.0",
+  "addons": [
+   "nyholm/psr7"
+  ]
+ },
+ {
+  "id": "slim4+slim-bridge",
+  "group": "slim4",
+  "layers": [
+   "layer2"
+  ],
+  "framework": "slim",
+  "line": "4",
+  "constraint": "^4.0",
+  "addons": [
+   "php-di/slim-bridge"
+  ]
+ }
+]

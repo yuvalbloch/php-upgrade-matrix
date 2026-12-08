@@ -31,6 +31,14 @@ FRAMEWORKS = {
         "env": {"APP_ENV": "local", "APP_DEBUG": "true", "SESSION_DRIVER": "file", "CACHE_STORE": "file",
                 "CACHE_DRIVER": "file", "QUEUE_CONNECTION": "sync", "LOG_CHANNEL": "single", "DB_CONNECTION": "sqlite"},
     },
+    "slim": {
+        "skeleton": "slim/slim-skeleton",
+        "router": "index.php",
+        "cli": ["-r", "require 'vendor/autoload.php'; echo 'autoload ok';"],
+        "log": "logs/app.log",
+        "env_file": ".env.matrix",
+        "env": {},
+    },
     "symfony": {
         "skeleton": "symfony/skeleton",
         "router": "index.php",
@@ -109,7 +117,7 @@ def one(case):
     set_env_file(app / fw["env_file"], fw["env"])
     lock = load_json(app / "composer.lock")
     row["locked"] = {p["name"]: p["version"] for p in lock["packages"]
-                     if p["name"] in (["laravel/framework", "symfony/framework-bundle"] + [a.split(":")[0] for a in case.get("addons", [])])}
+                     if p["name"] in (["laravel/framework", "symfony/framework-bundle", "slim/slim"] + [a.split(":")[0] for a in case.get("addons", [])])}
     pr = run(composer_argv(VERSIONS[1], app, ["check-platform-reqs", "--lock", "--no-dev"]), app, 300)
     row["platform_check_86"] = {"rc": pr["rc"], "failed": [ln.strip() for ln in pr["out"].splitlines()
                                                          if re.search(r"\b(failed|missing)\b", ln)]}
@@ -128,9 +136,10 @@ def one(case):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cases", required=True)
+    ap.add_argument("--group", help="only cases with this 'group' (one CI job per group)")
     ap.add_argument("--out", default=str(WORK / f"layer2-{ENV}.json"))
     a = ap.parse_args()
-    cases = [c for c in load_json(a.cases) if "layer2" in c["layers"]]
+    cases = [c for c in load_json(a.cases) if "layer2" in c["layers"] and (not a.group or c.get("group") == a.group)]
     prepare_composer()
     builds = {v: php_version(v) for v in VERSIONS}
     rows = []

@@ -89,6 +89,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cases")
     ap.add_argument("--list")
+    ap.add_argument("--shard", help="k/n: run only every n-th target starting at k (1-based)")
     ap.add_argument("--workers", type=int, default=int(os.environ.get("MATRIX_WORKERS", "3")))
     ap.add_argument("--out", default=str(WORK / f"layer1-{ENV}.json"))
     a = ap.parse_args()
@@ -97,6 +98,9 @@ def main():
         targets += [(c["package"], c["version"]) for c in load_json(a.cases) if "layer1" in c["layers"]]
     if a.list:
         targets += [(t["package"], t["version"]) for t in load_json(a.list)]
+    if a.shard:
+        k, n = (int(x) for x in a.shard.split("/"))
+        targets = targets[k - 1::n]
     done = {(r["package"], r["version"]): r for r in load_json(a.out, {"rows": []})["rows"]}
     todo = [t for t in targets if t not in done]
     log(f"layer1: {len(targets)} targets, {len(todo)} to run")

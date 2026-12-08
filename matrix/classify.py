@@ -45,7 +45,8 @@ def layer0(raw):
                 new_block.append({"req": c["req"], "constraint": c["constraint"], "have85": c["have"], "have86": d["have"]})
         status = "declared-blocker" if new_block else "already-blocked" if old_block else "accepts"
         out.append({"layer": "layer0", "unit": f"{key[0]}@{key[1]}", "package": key[0], "version": key[1],
-                    "status": status, "evidence": new_block or old_block})
+                    "status": status, "evidence": new_block or old_block,
+                    **raw.get("meta", {}).get(f"{key[0]}@{key[1]}", {})})
     return out
 
 
